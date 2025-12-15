@@ -12,9 +12,9 @@
             --color-card: #FFFFFF; /* Pure White */
             --color-text-primary: #343A40; /* Dark Grey */
             --color-text-secondary: #6C757D; /* Medium Grey */
-            /* UPDATED: Deep Ocean Blue Accent */
-            --color-accent: #004D99; /* Deep Ocean Blue */
-            --color-accent-light: #0066CC; /* Slightly lighter for hover/active */
+            /* Deep Ocean Blue Accent */
+            --color-accent: #004D99;
+            --color-accent-light: #0066CC;
             --border-radius: 12px;
             --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             --padding-base: 16px;
@@ -51,6 +51,14 @@
             flex-direction: column;
             gap: 10px;
             overflow: hidden;
+            /* Theme Tweak (Hover Effect) */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        
+        /* Subtle Hover Effect */
+        .bento-card:hover {
+            transform: translateY(-2px) scale(1.01); /* Lift and scale slightly */
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); /* Enhanced shadow */
         }
 
         .bento-card h2 {
@@ -72,17 +80,45 @@
         }
 
         /* Card Specific Styles */
+        
+        /* --- UPDATED: PROFILE CARD WITH BACKGROUND IMAGE --- */
+        #card-profile {
+            grid-column: span 2;
+            grid-row: span 2;
+            background-image: url('bg.jpg'); 
+            background-size: cover;          
+            background-position: center;     
+            background-repeat: no-repeat;    
+            position: relative; 
+            /* Text color is handled by descendant selectors below */
+            background-color: #343A40; /* Fallback color for contrast */
+        }
+
+        /* Ensure all text within the card is white/light for contrast */
+        #card-profile p,
+        #card-profile h2,
+        #card-profile .tagline,
+        #card-profile .content-large {
+            color: var(--color-card); /* Pure White Text */ 
+        }
+
         #card-profile .tagline {
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--color-accent); /* Accent color for the tagline */
+            color: #ADD8E6; /* Slightly brighter blue for the tagline over the image */
             margin-top: 5px;
         }
 
+        /* Adjust social links to be visible on the dark background */
         #card-profile .social-links a {
-            margin-right: 15px;
+            color: #ADD8E6; /* Light blue for links */
             font-weight: 500;
         }
+
+        #card-profile hr {
+            border: none; 
+            border-top: 1px solid rgba(255, 255, 255, 0.3); /* Lighter divider */
+            margin: 10px 0;
+        }
+        /* --- END PROFILE CARD STYLES --- */
 
         #card-tech-stack ul {
             list-style: none;
@@ -106,7 +142,7 @@
         #card-case-study {
             background-color: var(--color-accent);
             color: var(--color-card);
-            box-shadow: 0 4px 15px rgba(0, 77, 153, 0.2); /* Shadow matching new accent */
+            box-shadow: 0 4px 15px rgba(0, 77, 153, 0.2);
         }
 
         #card-case-study h2, #card-case-study .content-large {
@@ -115,6 +151,12 @@
 
         #card-case-study p {
             color: rgba(255, 255, 255, 0.85);
+        }
+        
+        /* Reflection Card Style */
+        #card-reflection p {
+            font-style: italic;
+            color: var(--color-text-primary);
         }
 
         #card-playlist {
@@ -129,16 +171,18 @@
             max-width: 1200px;
             margin: 0 auto;
             grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: auto auto;
+            grid-template-rows: auto auto auto;
         }
 
         /* Desktop Grid Item Sizing */
-        #card-profile { grid-column: span 2; grid-row: span 2; }
-        #card-location { grid-column: span 1; }
-        #card-tech-stack { grid-column: span 1; }
-        #card-case-study { grid-column: span 1; }
-        #card-hobby { grid-column: span 1; }
-        #card-playlist { grid-column: span 4; }
+        #card-profile { grid-column: span 2; grid-row: span 2; } 
+        #card-location { grid-column: 3 / span 1; grid-row: 1; } 
+        #card-tech-stack { grid-column: 4 / span 1; grid-row: 1; } 
+        #card-case-study { grid-column: 3 / span 1; grid-row: 2; } 
+        #card-hobby { grid-column: 4 / span 1; grid-row: 2; } 
+        #card-reflection { grid-column: 1 / span 2; grid-row: 3; } 
+        #card-playlist { grid-column: 1 / span 4; grid-row: 4; } 
+
 
         /* 2. Fully Responsive: Stacked Vertically on Mobile */
         @media (max-width: 768px) {
@@ -155,6 +199,8 @@
                 grid-column: span 1 !important;
                 grid-row: span 1 !important;
                 min-height: 120px;
+                transform: none !important;
+                box-shadow: var(--box-shadow);
             }
 
             #card-profile {
@@ -164,10 +210,6 @@
             #card-playlist {
                 flex-direction: column;
                 text-align: center;
-            }
-
-            #card-playlist p {
-                margin-bottom: 10px;
             }
         }
 
@@ -190,19 +232,19 @@
             <p class="tagline">**'Innovating food safety.'**</p>
             <p style="margin-top: 5px;">Program: **Food Science (BSc)**</p>
             <p>Year: **Year 1 (First Year Student)**</p>
-            <hr style="border: none; border-top: 1px solid #E9ECEF; margin: 10px 0;">
+            <hr>
             <h2>Social & Links</h2>
             <div class="social-links">
-                <a href="#">LinkedIn</a>
-                <a href="#">GitHub</a>
-                <a href="#">UMT Portal</a>
+                <a href="#" target="_blank">LinkedIn</a>
+                <a href="#" target="_blank">GitHub</a>
+                <a href="#" target="_blank">UMT Portal</a>
             </div>
         </section>
 
         <section id="card-location" class="bento-card">
             <h2>📍 Campus & Local Time</h2>
             <p class="content-large">UMT, Kuala Nerus</p>
-            <p id="current-time">10:55 AM (Loading...)</p>
+            <p id="current-time">Loading Current Time...</p>
         </section>
 
         <section id="card-tech-stack" class="bento-card">
@@ -227,9 +269,15 @@
             <p class="content-large">Evening walks at Pantai UMT</p>
             <p>A great place for reflection and fitness.</p>
         </section>
+        
+        <section id="card-reflection" class="bento-card">
+            <h2>💡 Why Food Tech Matters in Malaysia</h2>
+            <p>Sustainable food security is crucial for our future. By optimizing local processing methods, we can reduce waste and improve nutrition.</p>
+        </section>
 
         <section id="card-playlist" class="bento-card">
             <h2>🎧 Study Soundtrack</h2>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2sjoujAzpWYh7VuzYWmwtz?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             <p>Relaxing instrumental tunes for focused study sessions.</p>
             <div style="width: 100%; height: 30px; background-color: #E9ECEF; border-radius: 4px; display: flex; align-items: center; padding: 0 10px;">
                 <span style="color: var(--color-accent); font-weight: 700;">▶️ Chillhop Radio - Lofi Hip Hop</span>
