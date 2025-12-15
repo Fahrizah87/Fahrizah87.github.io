@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurul Fahrizah | Student Bento Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --color-background: #F8F9FA; /* Light Grey/White */
+            --color-card: #FFFFFF; /* Pure White */
+            --color-text-primary: #343A40; /* Dark Grey */
+            --color-text-secondary: #6C757D; /* Medium Grey */
+            /* UPDATED: Deep Ocean Blue Accent */
+            --color-accent: #004D99; /* Deep Ocean Blue */
+            --color-accent-light: #0066CC; /* Slightly lighter for hover/active */
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --padding-base: 16px;
+        }
+
+        /* 3. Modern Sans-Serif Font & Basic Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--color-accent-light);
+        }
+
+        /* Card Styling (Bento Grid Item) */
+        .bento-card {
+            background-color: var(--color-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: var(--padding-base);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .bento-card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            color: var(--color-text-primary);
+        }
+
+        .bento-card p {
+            margin: 0;
+            color: var(--color-text-secondary);
+        }
+
+        .bento-card .content-large {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        /* Card Specific Styles */
+        #card-profile .tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--color-accent); /* Accent color for the tagline */
+            margin-top: 5px;
+        }
+
+        #card-profile .social-links a {
+            margin-right: 15px;
+            font-weight: 500;
+        }
+
+        #card-tech-stack ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #card-tech-stack li {
+            background-color: #E9ECEF;
+            color: var(--color-text-primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Accent Card Style */
+        #card-case-study {
+            background-color: var(--color-accent);
+            color: var(--color-card);
+            box-shadow: 0 4px 15px rgba(0, 77, 153, 0.2); /* Shadow matching new accent */
+        }
+
+        #card-case-study h2, #card-case-study .content-large {
+            color: var(--color-card);
+        }
+
+        #card-case-study p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        #card-playlist {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        /* 2. Grid Layout for Desktop */
+        .bento-grid {
+            display: grid;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+        }
+
+        /* Desktop Grid Item Sizing */
+        #card-profile { grid-column: span 2; grid-row: span 2; }
+        #card-location { grid-column: span 1; }
+        #card-tech-stack { grid-column: span 1; }
+        #card-case-study { grid-column: span 1; }
+        #card-hobby { grid-column: span 1; }
+        #card-playlist { grid-column: span 4; }
+
+        /* 2. Fully Responsive: Stacked Vertically on Mobile */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .bento-card {
+                grid-column: span 1 !important;
+                grid-row: span 1 !important;
+                min-height: 120px;
+            }
+
+            #card-profile {
+                min-height: 200px;
+            }
+
+            #card-playlist {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #card-playlist p {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Tablet adjustment */
+        @media (min-width: 500px) and (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            #card-profile { grid-column: span 2 !important; }
+            #card-playlist { grid-column: span 2 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="bento-grid">
+
+        <section id="card-profile" class="bento-card">
+            <p class="content-large" style="font-size: 2rem; margin-bottom: 0;">NURUL FAHRIZAH</p>
+            <p class="tagline">**'Innovating food safety.'**</p>
+            <p style="margin-top: 5px;">Program: **Food Science (BSc)**</p>
+            <p>Year: **Year 1 (First Year Student)**</p>
+            <hr style="border: none; border-top: 1px solid #E9ECEF; margin: 10px 0;">
+            <h2>Social & Links</h2>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">UMT Portal</a>
+            </div>
+        </section>
+
+        <section id="card-location" class="bento-card">
+            <h2>📍 Campus & Local Time</h2>
+            <p class="content-large">UMT, Kuala Nerus</p>
+            <p id="current-time">10:55 AM (Loading...)</p>
+        </section>
+
+        <section id="card-tech-stack" class="bento-card">
+            <h2>📚 Core & Digital Skills</h2>
+            <ul class="subjects-list">
+                <li>Food Chemistry</li>
+                <li>Microbiology</li>
+                <li>Excel</li>
+                <li>Lab Analysis</li>
+            </ul>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Focus: Food Quality and Data.</p>
+        </section>
+
+        <section id="card-case-study" class="bento-card">
+            <h2>🔬 Current Research Focus</h2>
+            <p class="content-large">Starch Gelatinization in Local Kuih</p>
+            <p>Analyzing texture profiles of Kuih Lapis.</p>
+        </section>
+
+        <section id="card-hobby" class="bento-card">
+            <h2>🏖️ Campus Activity</h2>
+            <p class="content-large">Evening walks at Pantai UMT</p>
+            <p>A great place for reflection and fitness.</p>
+        </section>
+
+        <section id="card-playlist" class="bento-card">
+            <h2>🎧 Study Soundtrack</h2>
+            <p>Relaxing instrumental tunes for focused study sessions.</p>
+            <div style="width: 100%; height: 30px; background-color: #E9ECEF; border-radius: 4px; display: flex; align-items: center; padding: 0 10px;">
+                <span style="color: var(--color-accent); font-weight: 700;">▶️ Chillhop Radio - Lofi Hip Hop</span>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('current-time');
+            // Format the time as HH:MM AM/PM
+            timeElement.textContent = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+        updateTime(); // Initial call
+        setInterval(updateTime, 60000); // Update every minute
+    </script>
+
+</body>
+</html>
