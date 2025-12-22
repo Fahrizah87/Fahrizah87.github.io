@@ -143,6 +143,15 @@
             background-color: var(--color-accent);
             color: var(--color-card);
             box-shadow: 0 4px 15px rgba(0, 77, 153, 0.2);
+            display: flex;
+            flex-direction: row; /* Set to row for columns */
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #card-case-study .case-info {
+            flex: 1;
         }
 
         #card-case-study h2, #card-case-study .content-large {
@@ -151,6 +160,25 @@
 
         #card-case-study p {
             color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Focus Timer Button Style */
+        .btn-app {
+            background-color: var(--color-card);
+            color: var(--color-accent) !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-app:hover {
+            background-color: #E9ECEF;
+            transform: scale(1.05);
+            color: var(--color-accent-light) !important;
         }
         
         /* Reflection Card Style */
@@ -178,8 +206,8 @@
         #card-profile { grid-column: span 2; grid-row: span 2; } 
         #card-location { grid-column: 3 / span 1; grid-row: 1; } 
         #card-tech-stack { grid-column: 4 / span 1; grid-row: 1; } 
-        #card-case-study { grid-column: 3 / span 1; grid-row: 2; } 
-        #card-hobby { grid-column: 4 / span 1; grid-row: 2; } 
+        #card-case-study { grid-column: 3 / span 2; grid-row: 2; } /* Expanded to span 2 columns to fit the button better */
+        #card-hobby { grid-column: 3 / span 1; grid-row: 3; } 
         #card-reflection { grid-column: 1 / span 2; grid-row: 3; } 
         #card-playlist { grid-column: 1 / span 4; grid-row: 4; } 
 
@@ -203,6 +231,11 @@
                 box-shadow: var(--box-shadow);
             }
 
+            #card-case-study {
+                flex-direction: column;
+                text-align: center;
+            }
+
             #card-profile {
                 min-height: 200px;
             }
@@ -220,6 +253,7 @@
             }
             #card-profile { grid-column: span 2 !important; }
             #card-playlist { grid-column: span 2 !important; }
+            #card-case-study { grid-column: span 2 !important; }
         }
     </style>
 </head>
@@ -259,9 +293,14 @@
         </section>
 
         <section id="card-case-study" class="bento-card">
-            <h2>🔬 Current Research Focus</h2>
-            <p class="content-large">Starch Gelatinization in Local Kuih</p>
-            <p>Analyzing texture profiles of Kuih Lapis.</p>
+            <div class="case-info">
+                <h2>🔬 Current Research Focus</h2>
+                <p class="content-large">Starch Gelatinization in Local Kuih</p>
+                <p>Analyzing texture profiles of Kuih Lapis.</p>
+            </div>
+            <div class="case-action">
+                <a href="https://fahrizah87.github.io/focus-timer-app/app.html" target="_blank" class="btn-app">Try My Focus Timer App</a>
+            </div>
         </section>
 
         <section id="card-hobby" class="bento-card">
@@ -277,7 +316,7 @@
 
         <section id="card-playlist" class="bento-card">
             <h2>🎧 Study Soundtrack</h2>
-<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2sjoujAzpWYh7VuzYWmwtz?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2sjoujAzpWYh7VuzYWmwtz?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             <p>Relaxing instrumental tunes for focused study sessions.</p>
             <div style="width: 100%; height: 30px; background-color: #E9ECEF; border-radius: 4px; display: flex; align-items: center; padding: 0 10px;">
                 <span style="color: var(--color-accent); font-weight: 700;">▶️ Chillhop Radio - Lofi Hip Hop</span>
